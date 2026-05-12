@@ -5,7 +5,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <title>Ahmed Fadil - Portofolio</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
         <style>
             /* ===== RESET & GLOBAL ===== */
             * {
@@ -63,6 +66,7 @@
                 color: var(--text-color);
                 font-weight: 600;
                 cursor: default;
+                text-decoration: none;
             }
 
             .navbar a {
@@ -191,62 +195,219 @@
 
             /* Music Title dengan efek neon */
             .music-title {
-                text-align: center;
-                margin-bottom: 20px;
-                padding: 12px 22px;
-                font-size: 15px;
-                font-weight: 700;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                color: #fff;
-                border-radius: 18px;
-                backdrop-filter: blur(18px);
-                border: 1px solid rgba(0, 255, 255, 0.3);
-                background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(140, 0, 255, 0.15), rgba(0, 0, 0, 0.2));
-                box-shadow: 0 0 12px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.05);
-                text-shadow: 0 0 5px cyan, 0 0 12px cyan;
-                animation: neonPulse 2.5s ease-in-out infinite alternate;
-                position: relative;
-                overflow: visible;
-                width: auto;
-                display: inline-block;
+
+            position: relative;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+            padding: 14px 24px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            color: #ffffff;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(0, 255, 255, 0.2);
+
+            background:
+                linear-gradient(135deg,
+                    rgba(0, 255, 255, 0.10),
+                    rgba(140, 0, 255, 0.14),
+                    rgba(0, 0, 0, 0.25));
+
+            box-shadow:
+                0 0 15px rgba(0, 255, 255, 0.18),
+                0 0 40px rgba(140, 0, 255, 0.12),
+                inset 0 0 20px rgba(255, 255, 255, 0.04);
+
+            text-shadow:
+                0 0 5px cyan,
+                0 0 12px cyan,
+                0 0 25px rgba(0, 255, 255, 0.8);
+
+            animation:
+                neonPulse 2.5s ease-in-out infinite alternate,
+                floating 4s ease-in-out infinite;
+        }
+
+        /* OUTER AURA */
+
+        .music-title::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -2px;
+
+            border-radius: 20px;
+
+            padding: 1px;
+
+            background:
+                linear-gradient(130deg,
+                    cyan,
+                    transparent,
+                    #8c00ff,
+                    transparent,
+                    cyan);
+
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite: xor;
+
+            opacity: 0.8;
+
+            animation: borderFlow 4s linear infinite;
+        }
+
+        /* LIGHT SWEEP */
+
+        .music-title::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -130%;
+
+            left: -120%;
+
+            width: 70%;
+
+            height: 350%;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.9),
+                    rgba(0, 255, 255, 0.4),
+                    transparent);
+
+            transform: rotate(25deg);
+
+            filter: blur(6px);
+
+            animation: shine 3s linear infinite;
+        }
+
+        /* SHINE */
+
+        @keyframes shine {
+
+            100% {
+                left: 180%;
+            }
+        }
+
+        /* BORDER MOVE */
+
+        @keyframes borderFlow {
+
+            0% {
+                transform: rotate(0deg);
             }
 
-            /* Efek border flow */
-            .music-title::after {
-                content: "";
-                position: absolute;
-                inset: -3px;
-                border-radius: 20px;
-                padding: 2px;
-                background: linear-gradient(130deg, cyan, transparent, #8c00ff, transparent, cyan);
-                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-                -webkit-mask-composite: xor;
-                opacity: 0.8;
-                animation: borderFlow 4s linear infinite;
-                pointer-events: none;
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* FLOAT */
+
+        @keyframes floating {
+
+            0% {
+                transform: translateY(0px);
             }
 
-            @keyframes borderFlow {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
+            50% {
+                transform: translateY(-3px);
             }
 
-            @keyframes neonPulse {
-                from { box-shadow: 0 0 8px rgba(0, 255, 255, 0.2), 0 0 15px rgba(140, 0, 255, 0.1); }
-                to { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 35px rgba(140, 0, 255, 0.3); }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* PULSE */
+
+        @keyframes neonPulse {
+
+            from {
+
+                box-shadow:
+                    0 0 10px rgba(0, 255, 255, 0.15),
+                    0 0 20px rgba(0, 255, 255, 0.15),
+                    0 0 35px rgba(140, 0, 255, 0.10);
             }
 
-            /* Audio player styling */
-            audio {
-                width: 100%;
-                max-width: 340px;
-                height: 45px;
-                border-radius: 30px;
-                margin-top: 5px;
-                opacity: 0.95;
-                filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.4));
+            to {
+
+                box-shadow:
+                    0 0 25px rgba(0, 255, 255, 0.45),
+                    0 0 50px rgba(0, 255, 255, 0.25),
+                    0 0 70px rgba(140, 0, 255, 0.25);
             }
+        }
+
+        audio {
+
+            width: 100%;
+
+            height: 42px;
+
+            border-radius: 14px;
+
+            opacity: 0.95;
+
+            filter:
+                drop-shadow(0 0 8px rgba(0, 255, 255, 0.4));
+        }
+
+        @media(max-width:768px) {
+
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .music-player {
+                width: 95%;
+            }
+
+            .foto {
+                width: 150px;
+            }
+
+            .foto-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            .glow {
+                width: 220px;
+                height: 220px;
+            }
+        }
 
             /* Social Media */
             .social-media a {
@@ -262,6 +423,7 @@
                 color: var(--main-color);
                 margin: 3rem 1.5rem 0;
                 transition: 0.5s ease;
+                text-decoration: none;
             }
 
             .social-media a:hover {
@@ -282,6 +444,7 @@
                 font-weight: 600;
                 margin-top: 3rem;
                 transition: 0.5s ease;
+                text-decoration: none;
             }
 
             .btn:hover {
@@ -464,6 +627,7 @@
                 background: var(--main-color);
                 border-radius: 0.8rem;
                 transition: 0.5s ease;
+                text-decoration: none;
             }
 
             .footer-iconTop a i {
@@ -493,12 +657,14 @@
                     background: var(--bg-color);
                     border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
                     display: none;
+                    
                 }
                 .navbar.active { display: block; }
                 .navbar a {
                     display: block;
                     font-size: 2rem;
                     margin: 2rem 0;
+                    text-decoration: none;
                 }
                 .home { flex-direction: column; padding-top: 8rem; }
                 .home-content h1 { font-size: 4rem; }
@@ -717,44 +883,72 @@
         </footer>
 
         <script>
-            // GLOW EFFECT based on audio frequency
-            const audio = document.getElementById('audio');
-            const glow = document.querySelector('.glow');
-            let context, analyser, src, dataArray;
+        const audio = document.getElementById('audio');
 
-            if (audio && glow) {
-                audio.addEventListener('play', () => {
-                    if (!context) {
-                        context = new (window.AudioContext || window.webkitAudioContext)();
-                        analyser = context.createAnalyser();
-                        src = context.createMediaElementSource(audio);
-                        src.connect(analyser);
-                        analyser.connect(context.destination);
-                        analyser.fftSize = 256;
-                        dataArray = new Uint8Array(analyser.frequencyBinCount);
-                    }
-                    context.resume();
-                    animate();
-                });
+        const glow = document.querySelector('.glow');
 
-                function animate() {
-                    if (!analyser) return;
-                    requestAnimationFrame(animate);
-                    analyser.getByteFrequencyData(dataArray);
-                    let bass = dataArray[5] || 0;
-                    let mid = dataArray[20] || 0;
-                    let treble = dataArray[40] || 0;
-                    let r = bass + 50;
-                    let g = mid + 120;
-                    let b = treble + 180;
-                    let scale = 1 + bass / 180;
-                    if (glow) {
-                        glow.style.transform = `scale(${scale})`;
-                        glow.style.filter = `blur(${45 + bass / 5}px)`;
-                        glow.style.background = `radial-gradient(circle, rgba(${r}, ${g}, ${b}, 1) 0%, rgba(${b}, ${r}, ${g}, 0.8) 25%, rgba(${g}, ${b}, ${r}, 0.5) 50%, transparent 75%)`;
-                    }
-                }
+        let context;
+        let analyser;
+        let src;
+        let dataArray;
+
+        audio.addEventListener('play', () => {
+
+            if (!context) {
+
+                context = new(window.AudioContext || window.webkitAudioContext)();
+
+                analyser = context.createAnalyser();
+
+                src = context.createMediaElementSource(audio);
+
+                src.connect(analyser);
+
+                analyser.connect(context.destination);
+
+                analyser.fftSize = 256;
+
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
             }
+
+            context.resume();
+
+            animate();
+        });
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            analyser.getByteFrequencyData(dataArray);
+
+            let bass = dataArray[5] || 0;
+
+            let mid = dataArray[20] || 0;
+
+            let treble = dataArray[40] || 0;
+
+            let r = bass + 50;
+            let g = mid + 120;
+            let b = treble + 180;
+
+            let scale = 1 + bass / 180;
+
+            glow.style.transform =
+                `scale(${scale})`;
+
+            glow.style.filter =
+                `blur(${45 + bass / 5}px)`;
+
+            glow.style.background =
+                `
+                radial-gradient(circle,
+                    rgba(${r}, ${g}, ${b}, 1) 0%,
+                    rgba(${b}, ${r}, ${g}, 0.8) 25%,
+                    rgba(${g}, ${b}, ${r}, 0.5) 50%,
+                    transparent 75%)
+                `;
+        }
 
             // Mobile Menu Toggle
             const menuIcon = document.getElementById('menu-icon');
