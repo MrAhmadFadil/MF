@@ -5,206 +5,732 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmed Fadil</title>
-    <link rel="stylesheet" href="stylee.css">
-    <!-- Box Icon -->
+
+    <!-- BOX ICON -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0f1a;
+            color: white;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+        }
+
+        /* HEADER */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: cyan;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: cyan;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        /* HOME */
+
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .home-content {
+            max-width: 850px;
+        }
+
+        .home-content h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .home-content h1 {
+            font-size: 60px;
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 0 10px cyan,
+                0 0 20px cyan,
+                0 0 40px cyan;
+        }
+
+        .home-content p {
+            font-size: 17px;
+            line-height: 1.7;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+
+        /* FOTO CYBER */
+
+        .foto-container {
+
+            position: relative;
+
+            width: 240px;
+            height: 240px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin: 0 auto 30px auto;
+        }
+
+        .glow {
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            border-radius: 50%;
+
+            z-index: 1;
+
+            opacity: 1;
+
+            pointer-events: none;
+
+            transition: 0.08s linear;
+
+            filter: blur(45px);
+
+            background:
+                radial-gradient(circle,
+                    rgba(0, 255, 255, 1) 0%,
+                    rgba(0, 255, 255, 0.8) 10%,
+                    rgba(140, 0, 255, 0.5) 15%,
+                    transparent 75%);
+        }
+
+        .foto {
+
+            width: 200px;
+            height: 200px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            position: relative;
+
+            z-index: 2;
+
+            animation: melayang 3s ease-in-out infinite;
+
+            box-shadow:
+                0 0 25px rgba(0, 255, 255, 0.6),
+                0 0 50px rgba(0, 255, 255, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .foto:hover {
+
+            transform: scale(1.05);
+        }
+
+        @keyframes melayang {
+
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* BUTTON */
+
+        .btn,
+        .play-btn {
+
+            display: inline-block;
+
+            padding: 12px 28px;
+
+            background: linear-gradient(135deg, cyan, #8c00ff);
+
+            border-radius: 40px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn:hover,
+        .play-btn:hover {
+
+            transform: scale(1.05);
+
+            box-shadow:
+                0 0 25px rgba(0, 255, 255, 0.8);
+        }
+
+        /* SOCIAL */
+
+        .social-media {
+            margin-top: 20px;
+        }
+
+        .social-media a {
+
+            display: inline-flex;
+
+            justify-content: center;
+            align-items: center;
+
+            width: 45px;
+            height: 45px;
+
+            margin: 10px;
+
+            border-radius: 50%;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 22px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+        }
+
+        .social-media a:hover {
+
+            background: cyan;
+
+            color: black;
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 0 20px cyan;
+        }
+
+        /* ABOUT */
+
+        .about,
+        .portfolio,
+        .contact {
+
+            text-align: center;
+        }
+
+        .heading {
+
+            font-size: 45px;
+
+            margin-bottom: 20px;
+        }
+
+        .heading span {
+
+            color: cyan;
+        }
+
+        /* PORTFOLIO */
+
+        .portfolio-container {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 25px;
+        }
+
+        .portfolio-box {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+        }
+
+        .portfolio-box img {
+
+            width: 100%;
+
+            transition: 0.4s;
+        }
+
+        .portfolio-box:hover img {
+
+            transform: scale(1.1);
+        }
+
+        .portfolio-layer {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 255, 255, 0.7));
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 20px;
+
+            transform: translateY(100%);
+
+            transition: 0.4s;
+        }
+
+        .portfolio-box:hover .portfolio-layer {
+
+            transform: translateY(0);
+        }
+
+        /* CONTACT */
+
+        form {
+
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+        .input-box {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-bottom: 15px;
+        }
+
+        .input-box input,
+        textarea {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            color: white;
+        }
+
+        textarea {
+
+            resize: none;
+        }
+
+        /* FOOTER */
+
+        .footer {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 25px 10%;
+
+            background: #070b12;
+        }
+
+        .footer-iconTop a {
+
+            color: white;
+
+            font-size: 24px;
+        }
+
+        @media(max-width:768px) {
+
+            .home-content h1 {
+                font-size: 40px;
+            }
+
+            .heading {
+                font-size: 35px;
+            }
+
+            .input-box {
+                flex-direction: column;
+            }
+
+            .navbar {
+                display: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+    <!-- HEADER -->
+
     <header class="header">
+
         <a href="#" class="logo">Portofolio</a>
-        <i class='bx bx-menu' id="menu-icon"></i>
+
         <nav class="navbar">
-            <a href="#home" class="active">Home</a>
+
+            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#portfolio">Portfolio</a>
             <a href="#contact">Contact</a>
+
         </nav>
+
     </header>
 
+    <!-- HOME -->
+
     <section class="home" id="home">
+
         <div class="home-content">
-            <!-- Gambar -->
-            <img src="img/pp.jpg" alt="Muhammad Fadillah" width="200" class="rounded-circle img-thumbnail" />
-<!-- Audio -->
-            <audio id="bg-music" src="img/music.mp3" autoplay loop muted></audio>
+
+            <!-- FOTO -->
+
+            <div class="foto-container">
+
+                <div class="glow"></div>
+
+                <img src="img/pp.jpg" alt="Muhammad Fadillah" class="foto">
+
+            </div>
+
+            <!-- AUDIO -->
+
+            <audio id="bg-music" src="img/musicc.mp3" autoplay loop muted></audio>
+
             <button id="play-btn" class="play-btn">
                 <i class='bx bx-music'></i> Click Here!!
             </button>
+
             <h3>Assalamualaikum, It's Me</h3>
+
             <h1>Muhammad Fadillah</h1>
-            <h3>And I'm a <span class="multiple-text"></span></h3>
+
+            <h3>And I'm a Web Developer</h3>
+
             <p>
-                Halo! Nama saya Muhammad Fadillah, tapi teman-teman biasa memanggil saya Fadil atau Dilan.
-                Saya berusia 22 tahun dan berasal dari Desa Oo, Kabupaten Dompu, Nusa Tenggara Barat.
-                Saat ini, saya sedang menempuh pendidikan di jurusan Teknik Informatika di Universitas Teknologi Mataram.
+                Halo! Nama saya Muhammad Fadillah, mahasiswa Teknik Informatika
+                yang suka dunia web development, UI modern, dan teknologi masa depan.
             </p>
+
+            <!-- SOCIAL -->
+
             <div class="social-media">
-            <a href="https://www.facebook.com/fadillah.dila.7140"><i class='bx bxl-facebook'></i></a>
-            <a href="https://wa.me/6285951586659"><i class='bx bxl-whatsapp'></i></a>
-            <a href="https://www.instagram.com/ahmedd.fdll/"><i class='bx bxl-instagram-alt'></i></a>
-            <a href="https://github.com/mrahmadfadil"><i class='bx bxl-github'></i></a>
+
+                <a href="https://www.facebook.com/fadillah.dila.7140">
+                    <i class='bx bxl-facebook'></i>
+                </a>
+
+                <a href="https://wa.me/6285951586659">
+                    <i class='bx bxl-whatsapp'></i>
+                </a>
+
+                <a href="https://www.instagram.com/ahmedd.fdll/">
+                    <i class='bx bxl-instagram-alt'></i>
+                </a>
+
+                <a href="https://github.com/mrahmadfadil">
+                    <i class='bx bxl-github'></i>
+                </a>
+
+            </div>
+
+            <a href="img/cv.pdf" class="btn" download>
+                Download CV
+            </a>
+
         </div>
-        <a href="img/cv.pdf" class="btn" download>Download CV</a>
-        </div>
+
     </section>
 
-    <style>
-        .play-btn {
-            background: linear-gradient(135deg, #ff7eb3, #ff758c);
-            border: none;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            padding: 12px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-            /* Biar tengah */
-            display: block;
-            margin: 0 auto 15px auto;
-        }
-
-        .play-btn i {
-            font-size: 20px;
-        }
-
-        .play-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-    </style>
-
-    <script>
-        document.getElementById('play-btn').addEventListener('click', function() {
-            var audio = document.getElementById('bg-music');
-            audio.muted = false;
-            audio.play();
-        });
-    </script>
-
+    <!-- ABOUT -->
 
     <section class="about" id="about">
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>Web Development</h3>
-            <p>Saya adalah mahasiswa aktif jurusan Teknik Informatika yang memiliki minat besar dalam dunia pengembangan web,
-                baik di sisi front-end maupun back-end. Saya selalu bersemangat untuk mempelajari teknologi baru,
-                menciptakan solusi inovatif, dan mengembangkan sistem yang bermanfaat bagi banyak orang.</p>
-            <a href="#" class="btn">Read More</a>
-        </div>
+
+        <h2 class="heading">
+            About <span>Me</span>
+        </h2>
+
+        <p>
+            Saya adalah mahasiswa aktif jurusan Teknik Informatika
+            yang memiliki minat besar dalam pengembangan web modern.
+        </p>
+
     </section>
 
-    <!-- Portfolio section design -->
+    <!-- PORTFOLIO -->
+
     <section class="portfolio" id="portfolio">
-        <h2 class="heading">Latest <span>Project</span></h2>
+
+        <h2 class="heading">
+            Latest <span>Project</span>
+        </h2>
 
         <div class="portfolio-container">
+
             <div class="portfolio-box">
-                <img src="img/project1.png" alt="web design">
+
+                <img src="img/project1.png" alt="">
+
                 <div class="portfolio-layer">
+
                     <h4>Web Laundry</h4>
-                    <p>Web ini dibuat untuk project akhir matakuliah Rekayasa Perangat lunak
-                        dan ini untuk tampilan usernya.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
+
+                    <p>Project akhir Rekayasa Perangkat Lunak.</p>
+
                 </div>
+
             </div>
+
             <div class="portfolio-box">
-                <img src="img/project1.2.png" alt="web design">
+
+                <img src="img/project2.png" alt="">
+
                 <div class="portfolio-layer">
-                    <h4>Web Laundry</h4>
-                    <p>Web ini dibuat untuk project akhir matakuliah Rekayasa Perangat lunak
-                        dan ini untuk tampilan adminnya.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
+
+                    <h4>Web Followers</h4>
+
+                    <p>Gabut yang ternyata bisa jadi cuan 😭</p>
+
                 </div>
+
             </div>
-            <div class="portfolio-box">
-                <img src="img/project2.png" alt="web design">
-                <div class="portfolio-layer">
-                    <h4>Web Cek Followers</h4>
-                    <p>Web ini dibuat hanya untuk gabut aja dan sebenarnya bisa menghasilkan cuan
-                        dan target konsumennya adalah seleb instagram yang egonya melebihi langit.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/project2.2.png" alt="web design">
-                <div class="portfolio-layer">
-                    <h4>Web Cek Followers</h4>
-                    <p>Ini untuk hasilnya.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/project3.png" alt="web design">
-                <div class="portfolio-layer">
-                    <h4>Web Siakad</h4>
-                    <p>Web ini dibuat untuk project akhir matakuliah Pemograman Web
-                        dan ini untuk tampilan usernya.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/project3.2.png" alt="web design">
-                <div class="portfolio-layer">
-                    <h4>Web Siakad</h4>
-                    <p>Web ini dibuat untuk project akhir matakuliah Pemograman Web
-                        dan ini untuk tampilan adminnya.
-                    </p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
+
         </div>
+
     </section>
+
+    <!-- CONTACT -->
 
     <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me!</span></h2>
-        <form method="">
+
+        <h2 class="heading">
+            Contact <span>Me!</span>
+        </h2>
+
+        <form>
+
             <div class="input-box">
-                <input type="text" name="full_name" placeholder="Full Name" required>
-                <input type="email" name="email_address" placeholder="Email Address" required>
+
+                <input type="text" placeholder="Full Name">
+
+                <input type="email" placeholder="Email Address">
+
             </div>
+
             <div class="input-box">
-                <input type="number" name="mobile_number" placeholder="Mobile Number">
-                <input type="text" name="email_subject" placeholder="Email Subject">
+
+                <input type="number" placeholder="Mobile Number">
+
+                <input type="text" placeholder="Email Subject">
+
             </div>
-            <textarea name="your_message" cols="30" rows="10" placeholder="Your Message" required></textarea>
+
+            <textarea cols="30" rows="10" placeholder="Your Message"></textarea>
+
             <input type="submit" value="Send Message" class="btn">
+
         </form>
+
     </section>
 
+    <!-- FOOTER -->
+
     <footer class="footer">
+
         <div class="footer-text">
-            <p>Copyright &copy; 2024 by MuhammadFadillah | All Right Reserved</p>
+
+            <p>
+                Copyright &copy; 2026 by MuhammadFadillah
+            </p>
+
         </div>
+
         <div class="footer-iconTop">
-            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+
+            <a href="#home">
+                <i class='bx bx-up-arrow-alt'></i>
+            </a>
+
         </div>
+
     </footer>
 
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <!-- typed js -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <!-- Costume js -->
-    <script src="app.js"></script>
+    <!-- SCRIPT -->
+
+    <script>
+
+        // PLAY MUSIC
+
+        document.getElementById('play-btn')
+            .addEventListener('click', function () {
+
+                var audio =
+                    document.getElementById('bg-music');
+
+                audio.muted = false;
+
+                audio.play();
+            });
+
+        // GLOW EFFECT
+
+        const audio =
+            document.getElementById('bg-music');
+
+        const glow =
+            document.querySelector('.glow');
+
+        let context;
+        let analyser;
+        let src;
+        let dataArray;
+
+        audio.addEventListener('play', () => {
+
+            if (!context) {
+
+                context =
+                    new(window.AudioContext || window.webkitAudioContext)();
+
+                analyser =
+                    context.createAnalyser();
+
+                src =
+                    context.createMediaElementSource(audio);
+
+                src.connect(analyser);
+
+                analyser.connect(context.destination);
+
+                analyser.fftSize = 256;
+
+                dataArray =
+                    new Uint8Array(analyser.frequencyBinCount);
+            }
+
+            context.resume();
+
+            animate();
+        });
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            analyser.getByteFrequencyData(dataArray);
+
+            let bass =
+                dataArray[5] || 0;
+
+            let mid =
+                dataArray[20] || 0;
+
+            let treble =
+                dataArray[40] || 0;
+
+            let r = bass + 50;
+
+            let g = mid + 120;
+
+            let b = treble + 180;
+
+            let scale =
+                1 + bass / 180;
+
+            glow.style.transform =
+                `scale(${scale})`;
+
+            glow.style.filter =
+                `blur(${45 + bass / 5}px)`;
+
+            glow.style.background =
+                `
+                radial-gradient(circle,
+                    rgba(${r}, ${g}, ${b}, 1) 0%,
+                    rgba(${b}, ${r}, ${g}, 0.8) 25%,
+                    rgba(${g}, ${b}, ${r}, 0.5) 50%,
+                    transparent 75%)
+                `;
+        }
+
+    </script>
 
 </body>
 
 </html>
-
-
-
-
-
